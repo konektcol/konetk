@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio konekt</title>
+<meta name="claude:search" content="Portafolio web de konekt, soluciones digitales: tarjetas NFC, menús digitales y páginas web, en español e inglés con un botón para cambiar de idioma. Fondo negro con acentos azules, globo animado, carrusel de páginas dentro de celulares que se pueden deslizar y franja de clientes en movimiento. Incluye precios, preguntas frecuentes y contacto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0F;--bg2:#121219;--card:#17171F;--line:#26262F;--ink:#F5F5F0;--soft:#B8BAC6;--blue:#2F55FF;--sky:#7B90FF;--h:'Plus Jakarta Sans',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0}
+h2{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+h2 em,h1 em{font-style:normal;color:var(--sky)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{position:relative;padding:96px 0;overflow:hidden}
+.sub{color:var(--soft);max-width:620px;font-size:17px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.bigk{position:absolute;right:-6%;top:-10%;font:800 min(70vw,900px)/1 var(--h);color:#111119;pointer-events:none;z-index:0;user-select:none}
+section>.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{flex:none;margin-right:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font:800 22px var(--h);letter-spacing:-.02em}
+.brand svg{flex:none;width:30px;height:30px}
+.links{display:flex;gap:4px;padding-left:12px;border-left:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;padding:10px 12px;font-size:14px;color:var(--soft);text-decoration:none;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--card)}
+.lang{flex:none;display:flex;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.lang button{min-width:40px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:700 13px Inter;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.usa{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid #2a3470;background:#10142e;color:var(--ink);font:600 14px Inter;cursor:pointer;animation:glow 2.4s ease-in-out infinite}
+.usa b{display:grid;place-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--blue);font:800 12px Inter;letter-spacing:.06em}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(47,85,255,.18)}}
+@media(max-width:600px){nav .wrap{justify-content:space-between}.links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="konekt, inicio">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 18v64" stroke="#F5F5F0" stroke-width="13"/><path d="M34 58c16-4 26-16 32-38" stroke="#F5F5F0" stroke-width="12"/><path d="M48 52c10 6 17 17 22 30" stroke="#F5F5F0" stroke-width="12"/><path d="M74 8a16 16 0 0 1 16 16" stroke="#2F55FF" stroke-width="6.5"/></g></svg>
+      konekt
+    </a>
+    <div class="links">
+      <a href="#tarjetas" data-en="Cards">Tarjetas</a><a href="#creaciones" data-en="Work">Creaciones</a><a href="#clientes" data-en="Clients">Clientes</a><a href="#precios" data-en="Pricing">Precios</a><a href="#preguntas" data-en="FAQ">Preguntas</a><a href="#contacto" data-en="Contact">Contacto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  </div>
+</nav>
+
+<style>
+#inicio{min-height:100svh;display:flex;align-items:center;padding:110px 0 64px;background:radial-gradient(circle at 75% 45%,#16205a 0,transparent 55%),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.tagline{font:600 13px Inter;color:var(--sky);margin-bottom:20px;display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid #2a3470;border-radius:999px;background:#10142e}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+.hero .sub{font-size:19px;margin-bottom:32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.globe canvas{width:100%;height:100%;display:block}
+.globe .label{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:600 14px Inter;color:var(--soft);white-space:nowrap}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.globe{max-width:420px;order:-1}}
+</style>
+<section id="inicio">
+  <div class="wrap hero">
+    <div class="reveal">
+      <span class="tagline" data-en="DIGITAL SOLUTIONS · Pereira, Colombia">SOLUCIONES DIGITALES · Pereira, Colombia</span>
+      <h1 data-en="Your business,<br><em>one tap away.</em>">Tu negocio,<br><em>a un toque.</em></h1>
+      <p class="sub" data-en="NFC cards, digital menus and websites so your customers can find you, review you and buy from you just by tapping their phone.">Tarjetas NFC, menús digitales y páginas web para que tus clientes te encuentren, te califiquen y te compren con solo acercar el celular.</p>
+      <div class="ctas">
+        <a class="btn" href="#creaciones" data-en="See our work">Ver nuestros trabajos</a>
+        <a class="btn ghost" href="#contacto" data-en="Let’s talk">Hablemos</a>
+      </div>
+      <button type="button" class="usa" id="usa"></button>
+    </div>
+    <div class="globe">
+      <canvas id="globe" aria-label="Globo terráqueo girando, con Colombia conectada a Estados Unidos" data-en-label="Spinning globe connecting Colombia with the United States"></canvas>
+    </div>
+  </div>
+</section>
+
+<style>
+#nosotros{background:var(--bg2)}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.pillars{display:grid;gap:14px}
+.pillar{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.pillar svg{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:#1a2560;color:var(--sky)}
+.pillar h3{font-size:20px;margin-bottom:4px}
+.pillar p{color:var(--soft);font-size:15px}
+.flags{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.flags span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="reveal">
+      <h2 data-en="About <em>us</em>">Quiénes <em>somos</em></h2>
+      <p class="sub" data-en="konekt builds digital solutions for businesses. We started in Pereira, walking from shop to shop: we show up, set up the card on the spot and show you it works. Today we also design digital menus and websites, and we work with clients in Colombia and the United States.">konekt crea soluciones digitales para negocios. Nacimos en Pereira caminando de local en local: llegamos, configuramos la tarjeta en el momento y te mostramos que funciona. Hoy también diseñamos menús digitales y páginas web, y trabajamos con clientes en Colombia y en Estados Unidos.</p>
+      <div class="flags"><span>Colombia</span><span data-en="United States">Estados Unidos</span><span data-en="Spanish &amp; English">Español e inglés</span></div>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 10a3 3 0 0 1 0 4M17.5 8.5a6 6 0 0 1 0 7"/></svg><div><h3 data-en="NFC cards">Tarjetas NFC</h3><p data-en="Reviews, social media, menu or contact with one tap.">Reseñas, redes, menú o contacto con un toque.</p></div></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><div><h3 data-en="Digital menus &amp; catalogs">Menús y catálogos digitales</h3><p data-en="Your menu on your customer’s phone, with WhatsApp ordering.">Tu carta en el celular del cliente, con pedido por WhatsApp.</p></div></div>
+      <div class="pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg><div><h3 data-en="Websites">Páginas web</h3><p data-en="From a digital business card to a full website with your own domain.">Desde una tarjeta digital hasta un sitio completo con dominio propio.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0 56px}
+.step{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);font:800 18px var(--h);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{color:var(--soft)}
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.benefit{padding:20px;border-top:2px solid var(--blue)}
+.benefit h3{font-size:18px;margin-bottom:6px}
+.benefit p{color:var(--soft);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="como">
+  <div class="bigk" aria-hidden="true">k</div>
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="How it <em>works</em>">Cómo <em>funciona</em></h2>
+      <p class="sub" data-en="The card has an NFC chip that opens a link when any modern phone taps it. Nothing to download.">La tarjeta tiene un chip NFC que abre un enlace al acercar cualquier celular moderno. Sin descargar nada.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><b>1</b><h3 data-en="Tap the phone">Acerca el celular</h3><p data-en="Your customer holds their phone over the card.">El cliente pone su teléfono sobre la tarjeta.</p></div>
+      <div class="step"><b>2</b><h3 data-en="The link opens">Se abre el enlace</h3><p data-en="Your review page, Instagram, menu or contact appears instantly.">Al instante aparece tu reseña, tu Instagram, tu menú o tu contacto.</p></div>
+      <div class="step"><b>3</b><h3 data-en="They take action">El cliente actúa</h3><p data-en="They review, follow, order or message you. More visibility for your business.">Te califica, te sigue, pide o te escribe. Más visibilidad para tu negocio.</p></div>
+    </div>
+    <div class="benefits reveal">
+      <div class="benefit"><h3 data-en="No apps">Sin apps</h3><p data-en="Works with the phone’s built-in NFC.">Funciona con el NFC que ya trae el celular.</p></div>
+      <div class="benefit"><h3 data-en="Instant">Instantáneo</h3><p data-en="Under a second from tap to link.">Menos de un segundo del toque al enlace.</p></div>
+      <div class="benefit"><h3 data-en="No battery">Sin batería</h3><p data-en="The chip needs no charging or maintenance.">El chip no necesita carga ni mantenimiento.</p></div>
+      <div class="benefit"><h3 data-en="We come to you">Te visitamos</h3><p data-en="We visit your business and set it up on the spot.">Vamos a tu negocio y la configuramos en el momento.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#tarjetas{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:40px}
+.nfc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+.nfc:hover{transform:translateY(-6px);border-color:#34407a}
+.mini{aspect-ratio:1.586;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.mini svg.ic{width:38px;height:38px}
+.mini .w{font:800 15px var(--h);letter-spacing:-.01em}
+.mini .wave{position:absolute;right:14px;top:14px;width:26px;height:26px;opacity:.85}
+.nfc h3{font-size:20px}
+.nfc p{color:var(--soft);font-size:15px}
+.ideal{font-size:13px;color:var(--sky)}
+</style>
+<section id="tarjetas">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="Our <em>cards</em>">Nuestras <em>tarjetas</em></h2>
+      <p class="sub" data-en="Five cards for five goals. Each one is set up with the link your business needs.">Cinco tarjetas para cinco objetivos. Todas se configuran con el enlace que tu negocio necesite.</p>
+    </div>
+    <div class="cards reveal" id="nfcCards"></div>
+  </div>
+</section>
+
+<style>
+.carousel{position:relative;margin-top:40px}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 28px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(320px,82vw);scroll-snap-align:center;display:flex;flex-direction:column;gap:18px}
+.phone{position:relative;aspect-ratio:9/19;border-radius:44px;background:#000;padding:12px;border:2px solid #2c2c36;box-shadow:0 30px 60px -20px rgba(47,85,255,.35),inset 0 0 0 2px #111}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:34%;height:24px;border-radius:999px;background:#000;z-index:3}
+.screen{width:100%;height:100%;border-radius:33px;overflow:hidden auto;background:#fff;position:relative;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.slide h3{font-size:22px}
+.slide .kind{font-size:13px;color:var(--sky);font-weight:600;margin-bottom:4px}
+.slide p{color:var(--soft);font-size:15px}
+.slide .go{margin-top:10px;display:inline-block;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--blue);padding-bottom:2px}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px}
+.ctrl button.arr{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:#33333d;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:28px;background:var(--blue)}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin-top:12px}
+/* vistas previas */
+.pv{font-family:Inter,Arial,sans-serif;color:#1b1b22;min-height:150%}
+.pv .top{padding:44px 16px 18px;color:#fff}
+.pv .top b{display:block;font:800 20px var(--h)}
+.pv .top small{opacity:.85;font-size:12px}
+.pv .tabs{display:flex;gap:6px;padding:10px 12px;overflow:hidden}
+.pv .tabs i{font-style:normal;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pv .row{display:flex;gap:10px;align-items:center;margin:0 12px 10px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pv .row .ph{flex:none;width:48px;height:48px;border-radius:10px}
+.pv .row b{display:block;font-size:13px}
+.pv .row small{font-size:11px;color:#666}
+.pv .row .pr{margin-left:auto;font-weight:800;font-size:13px}
+.pv .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.pv .grid div{aspect-ratio:1;border-radius:12px}
+.pv .cta{margin:14px 12px;padding:12px;border-radius:12px;text-align:center;color:#fff;font-weight:700;font-size:13px}
+.pv .foot{text-align:center;font-size:10px;color:#888;padding:14px 0 24px}
+.pv .av{width:84px;height:84px;border-radius:50%;margin:56px auto 12px;border:4px solid #fff}
+.pv .btnl{margin:8px 16px;padding:12px;border-radius:12px;text-align:center;font-size:13px;font-weight:600}
+.pv .txt{padding:6px 14px 12px;font-size:12px;color:#555}
+.pv .txt b{display:block;font-size:15px;color:#1b1b22;margin-bottom:4px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+</style>
+<section id="creaciones">
+  <div class="bigk" aria-hidden="true">k</div>
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="Web <em>work</em>">Creaciones <em>web</em></h2>
+      <p class="sub" data-en="Websites, menus and catalogs already working for our clients. Swipe between projects and explore each page inside the phone.">Páginas, menús y catálogos que ya están trabajando para nuestros clientes. Desliza entre los proyectos y explora cada página dentro del celular.</p>
+    </div>
+    <div class="carousel reveal">
+      <div class="track" id="track"></div>
+      <div class="ctrl">
+        <button class="arr" id="prev" aria-label="Proyecto anterior">←</button>
+        <div class="dots" id="dots"></div>
+        <button class="arr" id="next" aria-label="Proyecto siguiente">→</button>
+      </div>
+      <p class="hint" data-en="Scroll inside the screen to explore each page">Desliza dentro de la pantalla para recorrer cada página</p>
+      <p class="note" id="pvnote" hidden data-en="These are previews of each page; the published portfolio loads the real pages.">Aquí se ven vistas previas de cada página; en el portafolio publicado se cargan las páginas reales.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#clientes{background:var(--bg2)}
+#clientes{padding-bottom:72px}
+.marquee{margin-top:32px;display:grid;gap:14px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+@media(max-width:600px){#clientes{padding:72px 0 56px}.marquee{margin-top:24px;gap:12px}.logo{height:64px}.logo i{width:40px;height:40px;font-size:15px}.logo b{font-size:15px}}
+.lane{display:flex;width:max-content;gap:16px;animation:slide 60s linear infinite}
+.lane.rev{animation-direction:reverse;animation-duration:70s}
+.marquee:hover .lane{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.logo{flex:none;display:flex;align-items:center;gap:12px;height:76px;padding:0 24px 0 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s,transform .3s}
+.logo:hover,.logo:focus{filter:none;opacity:1;transform:scale(1.05)}
+.logo i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font:800 17px var(--h);font-style:normal;color:#fff}
+.logo b{font:700 17px var(--h);white-space:nowrap}
+</style>
+<section id="clientes">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="Businesses already on <em>konekt</em>">Negocios que ya son <em>konekt</em></h2>
+      <p class="sub" data-en="Restaurants, cafés, shops, barbershops and companies that trust us.">Restaurantes, cafés, tiendas, barberías y empresas que confían en nosotros.</p>
+    </div>
+  </div>
+  <div class="marquee reveal" id="marquee"></div>
+</section>
+
+<style>
+.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.pbox h3{font-size:24px;margin-bottom:18px}
+.pline{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.pline:last-of-type{border-bottom:0}
+.pline span{color:var(--soft);font-size:15px}
+.pline span b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.pline strong{font:800 20px/1.3 var(--h);white-space:nowrap;text-align:right}
+.pline strong small{display:block;font:600 13px Inter;color:var(--soft)}
+@media(max-width:600px){.pbox{padding:22px 18px}.pline strong{font-size:18px}.pline span{font-size:14px}}
+.combo{margin-top:20px;padding:20px 24px;border-radius:20px;background:var(--blue);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.combo b{font:800 20px var(--h)}
+.combo span{font-size:15px}
+@media(max-width:860px){.prices{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="precios">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="Services &amp; <em>pricing</em>">Servicios y <em>precios</em></h2>
+      <p class="sub" data-en="Prices in Colombian pesos (COP). The more cards, the better the price.">Precios en pesos colombianos (COP). Entre más tarjetas, mejor precio.</p>
+    </div>
+    <div class="prices reveal">
+      <div class="pbox">
+        <h3 data-en="NFC cards">Tarjetas NFC</h3>
+        <div class="pline"><span><b data-en="1 to 4 cards">1 a 4 tarjetas</b><span data-en="Google Reviews, Instagram or Menu">Google Reviews, Instagram o Menú</span></span><strong>$40.000<small data-en="each">c/u</small></strong></div>
+        <div class="pline"><span><b data-en="5 to 9 cards">5 a 9 tarjetas</b><span data-en="Volume price">Precio por cantidad</span></span><strong>$35.000<small data-en="each">c/u</small></strong></div>
+        <div class="pline"><span><b data-en="10 or more">10 o más</b><span data-en="Best price">El mejor precio</span></span><strong>$30.000<small data-en="each">c/u</small></strong></div>
+        <div class="pline"><span><b data-en="Business card">Business empresarial</b><span data-en="All your links on one card">Todos tus enlaces en una tarjeta</span></span><strong>$55.000</strong></div>
+        <div class="pline"><span><b data-en="Custom card">Personalizada</b><span data-en="With your brand’s design">Con el diseño de tu marca</span></span><strong>$50.000<small data-en="each">c/u</small></strong></div>
+      </div>
+      <div class="pbox">
+        <h3 data-en="Websites">Páginas web</h3>
+        <div class="pline"><span><b data-en="Digital business card">Tarjeta digital</b><span data-en="Photo, details, WhatsApp and socials">Foto, datos, WhatsApp y redes</span></span><strong>$50.000</strong></div>
+        <div class="pline"><span><b data-en="Digital menu or catalog">Menú o catálogo digital</b><span data-en="From your PDF, with WhatsApp ordering">Desde tu PDF, con pedido por WhatsApp</span></span><strong>$80.000</strong></div>
+        <div class="pline"><span><b data-en="Landing page">Landing page</b><span data-en="Home, services, gallery and map">Inicio, servicios, galería y mapa</span></span><strong>$150.000</strong></div>
+        <div class="pline"><span><b data-en="Full website">Página completa</b><span data-en="Several sections or 2 languages, no domain">Varias secciones o 2 idiomas, sin dominio</span></span><strong>$350.000</strong></div>
+        <div class="pline"><span><b data-en="Full website with domain">Página completa con dominio</b><span data-en="Domain included for the first year">Dominio incluido el primer año</span></span><strong>$450.000</strong></div>
+        <div class="pline"><span><b data-en="Domain renewal">Renovación de dominio</b><span data-en="From the second year">Desde el segundo año</span></span><strong>$120.000<small data-en="per year">por año</small></strong></div>
+        <div class="pline"><span><b data-en="Changes">Cambios</b><span data-en="Update prices, photos or text">Actualizar precios, fotos o textos</span></span><strong>$15.000<small data-en="per change">por cambio</small></strong></div>
+        <div class="pline"><span><b data-en="Monthly maintenance">Mantenimiento mensual</b><span data-en="Up to 4 changes a month">Hasta 4 cambios al mes</span></span><strong>$30.000<small data-en="per month">por mes</small></strong></div>
+      </div>
+    </div>
+    <div class="combo reveal"><b data-en="Cards + web bundle">Combo tarjetas + web</b><span data-en="Digital menu for $60.000 and landing page for $120.000 when you buy your NFC cards.">Menú digital a $60.000 y landing page a $120.000 al comprar tus tarjetas NFC.</span></div>
+  </div>
+</section>
+
+<style>
+#proceso{background:var(--bg2)}
+.process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px;counter-reset:s}
+.pr{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pr h3{font-size:18px;margin-bottom:6px}
+.pr p{color:var(--soft);font-size:14px}
+.pr svg{width:28px;height:28px;color:var(--sky);margin-bottom:12px}
+@media(max-width:960px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="proceso">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 data-en="How we <em>work</em>">Cómo <em>trabajamos</em></h2>
+      <p class="sub" data-en="Clear from the start, so you know what you get and when.">Claro desde el principio, para que sepas qué recibes y cuándo.</p>
+    </div>
+    <div class="process reveal">
+      <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.4 1.1-2 2.5-2s2.5.7 2.5 2-1.2 1.8-2.5 2.2-2.5.9-2.5 2.3 1.1 2 2.5 2 2.5-.6 2.5-2"/></svg><h3 data-en="50% deposit">50 % de anticipo</h3><p data-en="We start with half and you pay the rest on delivery.">Arrancamos con la mitad y el resto al entregar.</p></div>
+      <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 data-en="2 to 5 days">2 a 5 días</h3><p data-en="Delivery depends on the plan you choose.">Entrega según el plan que elijas.</p></div>
+      <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg><h3 data-en="2 rounds of edits">2 rondas de ajustes</h3><p data-en="We make it look the way you imagined.">La dejamos como la imaginas.</p></div>
+      <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/></svg><h3 data-en="Free hosting">Alojamiento sin costo</h3><p data-en="Your site online without paying for hosting.">Tu página en línea sin pagar hosting.</p></div>
+      <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><h3 data-en="konekt signature">Firma konekt</h3><p data-en="Every page carries “powered by konekt”.">Cada página lleva “powered by konekt”.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{margin-top:32px;display:grid;gap:10px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font:700 17px var(--h);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--sky);transition:transform .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--soft)}
+</style>
+<section id="preguntas">
+  <div class="bigk" aria-hidden="true">k</div>
+  <div class="wrap">
+    <div class="reveal"><h2 data-en="Frequently asked <em>questions</em>">Preguntas <em>frecuentes</em></h2></div>
+    <div class="faq reveal">
+      <details><summary data-en="Do my customers need to download an app?">¿Mis clientes necesitan descargar una app?</summary><p data-en="No. They just tap their phone on the card and the link opens.">No. Solo acercan el celular a la tarjeta y el enlace se abre solo.</p></details>
+      <details><summary data-en="Does it work with iPhone and Android?">¿Funciona con iPhone y Android?</summary><p data-en="Yes. It works with iPhone XR and newer, and with most Android phones that have NFC turned on.">Sí. Funciona con iPhone desde el modelo XR y con la gran mayoría de Android que tienen NFC activado.</p></details>
+      <details><summary data-en="Can the link be changed later?">¿Se puede cambiar el enlace después?</summary><p data-en="Yes. The card can be reprogrammed if you change your menu, social account or website.">Sí. La tarjeta se puede volver a configurar si cambias de menú, de red social o de página.</p></details>
+      <details><summary data-en="How long does the card last?">¿Cuánto dura la tarjeta?</summary><p data-en="The chip has no battery, so it lasts for years as long as the card isn’t physically damaged.">El chip no usa batería, así que dura años mientras la tarjeta no se dañe físicamente.</p></details>
+      <details><summary data-en="What about my website’s domain?">¿Qué pasa con el dominio de mi página?</summary><p data-en="You can buy it and we connect it, or we manage it for you: included for the first year with the full website with domain, then $120.000 per year to renew.">Puedes comprarlo tú y nosotros lo conectamos, o lo gestionamos por ti: incluido el primer año en la página completa con dominio y luego $120.000 al año de renovación.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+#contacto{background:linear-gradient(160deg,#16205a,#0B0B0F 60%)}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact .btn{min-height:60px;font-size:17px;padding:0 28px}
+.contact .info{margin-top:24px;color:var(--soft);font-size:15px;line-height:1.9}
+.qr{justify-self:center;background:#F5F5F0;padding:18px;border-radius:24px;text-align:center;color:#0B0B0F;width:240px}
+.qr #qrbox{width:204px;height:204px;display:grid;place-items:center}
+.qr #qrbox img,.qr #qrbox canvas{width:204px!important;height:204px!important}
+.qr p{font:700 14px Inter;margin-top:10px}
+footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px}
+footer b{color:var(--ink);font-family:var(--h)}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contacto">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2 data-en="Put your business <em>one tap away</em>">Lleva tu negocio a <em>un toque</em></h2>
+      <p class="sub" data-en="Message us: we’ll show you the cards working and build your menu or website. In Pereira we visit you; in the United States we work fully online.">Escríbenos y te visitamos, te mostramos las tarjetas funcionando y armamos tu menú o tu página.</p>
+      <div class="btns">
+        <a class="btn" id="wa" href="https://wa.me/15632879052" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" href="https://instagram.com/konekt.col" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="info">WhatsApp: +1 (563) 287-9052<br>Instagram: @konekt.col<br>Pereira, Risaralda, Colombia</p>
+    </div>
+    <div class="qr reveal"><div id="qrbox"></div><p data-en="Scan to message us">Escanea y escríbenos</p></div>
+  </div>
+</section>
+<footer><p>© 2026 <b>konekt</b> · <span data-en="Digital solutions">Soluciones digitales</span> · powered by konekt</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const WA_TEXT={es:'Hola konekt, vi su portafolio y quiero información sobre sus servicios.',en:'Hi konekt, I saw your portfolio and would like information about your services.'};
+const waUrl=l=>'https://wa.me/15632879052?text='+encodeURIComponent(WA_TEXT[l]);
+
+/* Tarjetas NFC */
+const wave='<svg class="wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M16 2.5a14 14 0 0 1 0 19"/></svg>';
+const icons={
+ star:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" fill="currentColor"/>',
+ cam:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>',
+ menu:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/>',
+ biz:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+ brush:'<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2zM5 19c-1 0-2 .5-2 2"/>'
+};
+const nfc=[
+ {n:'Google Reviews',ne:'Google Reviews',ic:'star',bg:'#F5F5F0',fg:'#0B0B0F',ac:'#2F55FF',d:'Lleva al cliente directo a calificar tu negocio en Google.',de:'Takes customers straight to reviewing your business on Google.',i:'Restaurantes, cafés, barberías',ie:'Restaurants, cafés, barbershops'},
+ {n:'Instagram',ne:'Instagram',ic:'cam',bg:'linear-gradient(135deg,#2F55FF,#7B90FF)',fg:'#fff',ac:'#fff',d:'Gana seguidores con un toque en tu mostrador o mesa.',de:'Gain followers with one tap at your counter or table.',i:'Tiendas, marcas, emprendedores',ie:'Shops, brands, entrepreneurs'},
+ {n:'Menú Digital',ne:'Digital Menu',ic:'menu',bg:'#17171F',fg:'#F5F5F0',ac:'#7B90FF',d:'Abre tu carta digital en el celular de cada mesa.',de:'Opens your digital menu on every table’s phone.',i:'Restaurantes, bares, cafés',ie:'Restaurants, bars, cafés'},
+ {n:'Business empresarial',ne:'Business',ic:'biz',bg:'#0B0B0F',fg:'#F5F5F0',ac:'#2F55FF',d:'Todos tus enlaces juntos: WhatsApp, redes, web y ubicación.',de:'All your links together: WhatsApp, socials, website and location.',i:'Empresas y profesionales',ie:'Companies and professionals'},
+ {n:'Personalizada',ne:'Custom',ic:'brush',bg:'#2F55FF',fg:'#fff',ac:'#F5F5F0',d:'Tu logo y tus colores en la tarjeta, con el enlace que quieras.',de:'Your logo and colors on the card, with any link you want.',i:'Marcas que quieren destacar',ie:'Brands that want to stand out'}
+];
+$('#nfcCards').innerHTML=nfc.map(c=>`<article class="nfc"><div class="mini" style="background:${c.bg};color:${c.fg};border:1px solid #2a2a34"><span style="color:${c.ac}">${wave}</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color:${c.ac}">${icons[c.ic]}</svg><span class="w" data-en="konekt · ${c.ne}">konekt · ${c.n}</span></div><h3 data-en="${c.ne}">${c.n}</h3><p data-en="${c.de}">${c.d}</p><span class="ideal" data-en="Ideal for: ${c.ie}">Ideal para: ${c.i}</span></article>`).join('');
+
+/* Proyectos web */
+const P=[
+ {n:'Once Once Burgers',k:'Menú digital',ke:'Digital menu',d:'Su menú en PDF convertido en una carta digital para las tarjetas NFC de sus mesas.',de:'Their PDF menu turned into a digital menu for the NFC cards on their tables.',url:'https://konektcol.github.io/once-once-menu/',t:'menu',c1:'#1F3BFF',c2:'#FF5FA2',tabs:['Burgers','Combos','Bebidas','Adiciones'],items:['Once Clásica','Doble Once','Crispy Chicken','Bacon BBQ','Papas Once','Malteada']},
+ {n:'Squishy Shop',k:'Catálogo digital',ke:'Digital catalog',d:'Catálogo de squishys y juguetería en tendencia para su carrito del Parque de Villa Verde.',de:'A catalog of squishies and trending toys for their cart at Parque de Villa Verde.',url:'https://konektcol.github.io/Squishy-/Index.html',t:'catalog',c1:'#FF7EB6',c2:'#7AD3FF'},
+ {n:'Little Dreamers Books',k:'Página web bilingüe · Texas, EE. UU.',ke:'Bilingual website · Texas, USA',d:'Página de libros infantiles en español e inglés, con compra directa en Amazon y dominio propio.',de:'A children’s book website in Spanish and English, with direct Amazon purchase and its own domain.',url:'https://thelittledreamersbook.com',t:'books',c1:'#7DB8F7',c2:'#FFD25E'},
+ {n:'Doctor Burger',k:'Página web y menú digital',ke:'Website and digital menu',d:'Página con menú digital enlazada a su tarjeta NFC, respetando su logo original.',de:'A website with a digital menu linked to their NFC card, keeping their original logo.',url:'',t:'menu',c1:'#C8102E',c2:'#FFB000',tabs:['Hamburguesas','Perros','Combos','Bebidas'],items:['Doctor Clásica','La Especial','Doble Carne','Hot Dog Doctor','Combo Familiar','Gaseosa']},
+ {n:'Salo&Maxi Publicidad',k:'Portafolio interactivo',ke:'Interactive portfolio',d:'Portafolio de cuadros personalizados con galería y cotización por WhatsApp.',de:'A portfolio of custom framed prints with a gallery and WhatsApp quotes.',url:'',t:'gallery',c1:'#111111',c2:'#F2A900'},
+ {n:'Master Glass S.A.',k:'Página web y catálogo',ke:'Website and catalog',d:'Página y catálogo de espejos decorativos para sus vendedores y clientes.',de:'A website and catalog of decorative mirrors for their sales team and customers.',url:'',t:'gallery',c1:'#3A4250',c2:'#C9D2DC'},
+ {n:'Tomás Briceño',k:'Tarjeta digital',ke:'Digital business card',d:'Tarjeta digital con NFC para un conductor de Uber y DiDi, lista para compartir con sus pasajeros.',de:'An NFC digital business card for an Uber and DiDi driver to share with passengers.',url:'',t:'card',c1:'#0B0B0F',c2:'#2F55FF'}
+];
+const live=!/claude/i.test(location.hostname)&&location.protocol.startsWith('http');
+const foot='<div class="foot">powered by konekt</div>';
+function preview(p){
+ if(p.t==='menu')return `<div class="pv" style="background:#f4f4f7"><div class="top" style="background:${p.c1}"><b>${p.n}</b><small>Menú digital · pide por WhatsApp</small></div><div class="tabs">${p.tabs.map((x,i)=>`<i style="background:${i?'#fff':p.c2};color:${i?'#333':'#fff'}">${x}</i>`).join('')}</div>${p.items.map((x,i)=>`<div class="row"><div class="ph" style="background:linear-gradient(135deg,${p.c2},${p.c1})"></div><div><b>${x}</b><small>Ingredientes de la casa</small></div></div>`).join('')}<div class="cta" style="background:${p.c1}">Pedir por WhatsApp</div>${foot}</div>`;
+ if(p.t==='catalog')return `<div class="pv" style="background:#fff5fa"><div class="top" style="background:linear-gradient(135deg,${p.c1},${p.c2})"><b>${p.n}</b><small>Squishys y juguetería en tendencia</small></div><div class="tabs"><i style="background:${p.c1};color:#fff">Nuevos</i><i style="background:#fff;color:#333">Squishys</i><i style="background:#fff;color:#333">Peluches</i></div><div class="grid">${Array.from({length:8},(_,i)=>`<div style="background:${i%2?p.c2:p.c1};opacity:${.55+(i%3)*.15}"></div>`).join('')}</div><div class="cta" style="background:${p.c1}">Encarga por WhatsApp</div>${foot}</div>`;
+ if(p.t==='books')return `<div class="pv" style="background:#FFF8EC"><div class="top" style="background:${p.c1}"><b>${p.n}</b><small>Creados con amor e imaginación</small></div><div class="txt"><b>Nuestros libros · Our books</b>Historias mágicas para soñar en familia.</div><div class="grid">${['#FF9B6A','#9AD77B','#FFD25E','#B79CFF'].map(c=>`<div style="background:${c}"></div>`).join('')}</div><div class="cta" style="background:#FF9B6A">Comprar en Amazon</div><div class="txt"><b>Sobre mí · About me</b>Autora de libros infantiles en Texas.</div>${foot}</div>`;
+ if(p.t==='gallery')return `<div class="pv" style="background:#f2f2f2"><div class="top" style="background:${p.c1}"><b>${p.n}</b><small>${p.k}</small></div><div class="txt"><b>Galería</b>Desliza y elige tu favorito.</div><div class="grid">${Array.from({length:6},(_,i)=>`<div style="background:linear-gradient(${40+i*30}deg,${p.c2},${p.c1})"></div>`).join('')}</div><div class="cta" style="background:#25a35a">Cotizar por WhatsApp</div>${foot}</div>`;
+ return `<div class="pv" style="background:linear-gradient(180deg,${p.c1} 0 180px,#f4f4f7 180px)"><div class="av" style="background:linear-gradient(135deg,${p.c2},#7B90FF)"></div><div class="txt" style="text-align:center"><b>${p.n}</b>Conductor · Pereira</div>${['WhatsApp','Llamar','Guardar contacto','Conoce konekt'].map((x,i)=>`<div class="btnl" style="background:${i?'#fff':p.c2};color:${i?'#1b1b22':'#fff'};box-shadow:0 2px 8px rgba(0,0,0,.08)">${x}</div>`).join('')}${foot}</div>`;
+}
+$('#track').innerHTML=P.map((p,i)=>`<article class="slide" id="pj${i}"><div class="phone"><div class="screen">${live&&p.url?`<iframe src="${p.url}" title="Página de ${p.n}" loading="lazy"></iframe>`:preview(p)}</div></div><div><p class="kind" data-en="${p.ke}">${p.k}</p><h3>${p.n}</h3><p data-en="${p.de}">${p.d}</p>${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener" data-en="View full page">Ver página completa</a>`:''}</div></article>`).join('');
+if(!live)$('#pvnote').hidden=false;
+const track=$('#track'),slides=[...track.children];
+$('#dots').innerHTML=P.map((p,i)=>`<button aria-label="Ver ${p.n}"></button>`).join('');
+const dots=[...$('#dots').children];
+let cur=0;
+const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:slides[cur].offsetLeft-(track.clientWidth-slides[cur].clientWidth)/2,behavior:'smooth'})};
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+track.tabIndex=0;
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}}),{root:track,threshold:[.6]});
+slides.forEach(s=>so.observe(s));
+dots[0].classList.add('on');
+
+/* Clientes */
+const C=[['Doctor Burger','#C8102E'],['Once Once Burgers','#1F3BFF'],['La Gaucha Pereira','#8B5A2B'],['Squishy Shop','#FF5FA2'],['Monos · La Julia','#E76F51'],['Tambo Chicken','#F4A300'],['Cardinal','#B5121B'],['The Viking Burguer','#5B4636'],['Maka Café','#6F4E37'],['Amarillo Limón Brunch','#E9C400'],['Nórdico','#3D7EA6'],['Kine du Sport','#00A6A6'],['Destinos Rent Car','#1D4ED8'],['Boludo Parrilla','#A0522D'],['Conexus Barbería','#222831'],['Sagrado Lencería','#B03A6E'],['B612','#4B3F9E'],['Master Glass','#6B7A8F'],['Little Dreamers Books','#7DB8F7'],['Salo&Maxi Publicidad','#F2A900']];
+const ini=n=>n.replace(/&/g,' ').split(/\s+/).filter(w=>/^[A-Za-zÁÉÍÓÚÑ0-9]/.test(w)&&!/^(the|la|du|de)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const esc=s=>s.replace(/&/g,'&amp;');
+const chip=([n,c])=>`<div class="logo" tabindex="0"><i style="background:${c}">${esc(ini(n))}</i><b>${esc(n)}</b></div>`;
+const half=Math.ceil(C.length/2),a=C.slice(0,half),b=C.slice(half);
+const lane=(arr,rev)=>`<div class="lane${rev?' rev':''}">${arr.concat(arr,arr).map(chip).join('')}${arr.concat(arr,arr).map(chip).join('')}</div>`;
+$('#marquee').innerHTML=lane(a)+lane(b,true);
+
+/* Aparecer al hacer scroll */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* QR */
+/* Idioma / Language */
+const USA={es:'<b>EN</b> ¿Cliente en Estados Unidos? View in English',en:'<b>ES</b> ¿Cliente en Colombia? Ver en español'};
+const ARIA={es:['Proyecto anterior','Proyecto siguiente','Ver '],en:['Previous project','Next project','View ']};
+function setLang(l){
+ document.documentElement.lang=l;
+ document.title=l==='en'?'konekt portfolio':'Portafolio konekt';
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.es===undefined)el.dataset.es=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.es});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('#usa').innerHTML=USA[l];$('#usa').dataset.go=l==='en'?'es':'en';
+ $('#prev').ariaLabel=ARIA[l][0];$('#next').ariaLabel=ARIA[l][1];
+ dots.forEach((d,i)=>d.ariaLabel=ARIA[l][2]+P[i].n);
+ cv.setAttribute('aria-label',l==='en'?cv.dataset.enLabel:'Globo terráqueo girando, con Colombia conectada a Estados Unidos');
+ $('#wa').href=waUrl(l);
+ $('#qrbox').innerHTML='';
+ try{new QRCode($('#qrbox'),{text:waUrl(l),width:204,height:204,colorDark:'#0B0B0F',colorLight:'#F5F5F0',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qrbox').textContent='wa.me/15632879052'}
+ try{localStorage.setItem('konekt-lang',l)}catch(e){}
+ if(location.hash!=='#'+l&&(location.hash==='#en'||location.hash==='#es'||l==='en'))history.replaceState(null,'',l==='en'?'#en':location.pathname+location.search);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#usa').onclick=()=>setLang($('#usa').dataset.go);
+let saved=null;try{saved=localStorage.getItem('konekt-lang')}catch(e){}
+const startLang=location.hash==='#en'?'en':location.hash==='#es'?'es':(saved||'es');
+
+/* Globo */
+const cv=$('#globe'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cities=[['Pereira',4.81,-75.69],['Bogotá',4.71,-74.07],['Medellín',6.24,-75.58],['Cali',3.45,-76.53],['Texas',29.76,-95.37],['Miami',25.76,-80.19]];
+const N=900,pts=[];
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=i*2.399963;pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+const rad=d=>d*Math.PI/180;
+const ll=(la,lo)=>[Math.cos(rad(la))*Math.sin(rad(lo)),Math.sin(rad(la)),Math.cos(rad(la))*Math.cos(rad(lo))];
+let rot=rad(-80),W=0,R=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;cv.width=W*d;cv.height=W*d;ctx.setTransform(d,0,0,d,0,0);R=W*.4};
+const gro=new ResizeObserver(size);gro.observe(cv);
+const tilt=rad(-12);
+const proj=p=>{let [x,y,z]=p;const c=Math.cos(rot),s=Math.sin(rot);[x,z]=[x*c-z*s,x*s+z*c];const ct=Math.cos(tilt),st=Math.sin(tilt);[y,z]=[y*ct-z*st,y*st+z*ct];return [W/2+x*R,W/2-y*R,z]};
+const slerp=(a,b,t)=>{const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),s=Math.sin(d)||1;const k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,h=1+Math.sin(t*Math.PI)*.18;return [(a[0]*k1+b[0]*k2)*h,(a[1]*k1+b[1]*k2)*h,(a[2]*k1+b[2]*k2)*h]};
+const C3=cities.map(c=>ll(c[1],c[2]));
+let tick=0;
+function draw(){
+ if(!W){requestAnimationFrame(draw);return}
+ ctx.clearRect(0,0,W,W);
+ const g=ctx.createRadialGradient(W/2-R*.3,W/2-R*.3,R*.1,W/2,W/2,R*1.15);g.addColorStop(0,'#1b2a7a');g.addColorStop(1,'#0B0B0F');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,W/2,R,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(123,144,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(W/2,W/2,R,0,7);ctx.stroke();
+ for(const p of pts){const [x,y,z]=proj(p);if(z>0){ctx.fillStyle=`rgba(184,186,198,${.12+z*.45})`;ctx.fillRect(x,y,1.6,1.6)}}
+ const t=(tick%240)/240;
+ for(let i=1;i<C3.length;i++){
+  ctx.beginPath();let first=true;
+  for(let s=0;s<=40;s++){const [x,y,z]=proj(slerp(C3[0],C3[i],s/40));if(z<-.05){first=true;continue}first?ctx.moveTo(x,y):ctx.lineTo(x,y);first=false}
+  ctx.strokeStyle='rgba(47,85,255,.85)';ctx.lineWidth=1.6;ctx.stroke();
+  const [px,py,pz]=proj(slerp(C3[0],C3[i],(t+i*.17)%1));
+  if(pz>0){ctx.fillStyle='#F5F5F0';ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fill()}
+ }
+ cities.forEach((c,i)=>{const [x,y,z]=proj(C3[i]);if(z<=0)return;const pulse=i?3:4+Math.sin(tick/10)*1.5;
+  ctx.fillStyle=i?'#7B90FF':'#2F55FF';ctx.beginPath();ctx.arc(x,y,pulse,0,7);ctx.fill();
+  if(!i){ctx.strokeStyle='rgba(47,85,255,.5)';ctx.beginPath();ctx.arc(x,y,8+(tick%60)/4,0,7);ctx.stroke()}
+  if(i===0||i>3){ctx.fillStyle='#F5F5F0';ctx.font='600 13px Inter, Arial';ctx.fillText(i?c[0]:'Colombia',x+10,i===0?y+16:i===5?y+16:y-6)}});
+ if(!reduce){tick++;rot=rad(-82)+Math.sin(tick/500)*rad(55)}
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+setLang(startLang);
+addEventListener('hashchange',()=>{if(location.hash==='#en')setLang('en');if(location.hash==='#es')setLang('es')});
+}
+</script>
+</body>
+</html>
