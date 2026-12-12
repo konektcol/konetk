@@ -36,9 +36,9 @@ section>.wrap{position:relative;z-index:1}
 <style>
 nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 22px var(--h);letter-spacing:-.02em}
+.brand{flex:none;margin-right:12px;display:flex;align-items:center;gap:8px;text-decoration:none;font:800 22px var(--h);letter-spacing:-.02em}
 .brand svg{flex:none;width:30px;height:30px}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links{display:flex;gap:4px;padding-left:12px;border-left:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-left:auto}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;padding:10px 12px;font-size:14px;color:var(--soft);text-decoration:none;border-radius:8px}
 .links a:hover{color:var(--ink);background:var(--card)}
@@ -482,7 +482,7 @@ function draw(){
  cities.forEach((c,i)=>{const [x,y,z]=proj(C3[i]);if(z<=0)return;const pulse=i?3:4+Math.sin(tick/10)*1.5;
   ctx.fillStyle=i?'#7B90FF':'#2F55FF';ctx.beginPath();ctx.arc(x,y,pulse,0,7);ctx.fill();
   if(!i){ctx.strokeStyle='rgba(47,85,255,.5)';ctx.beginPath();ctx.arc(x,y,8+(tick%60)/4,0,7);ctx.stroke()}
-  if(i===0||i>3){ctx.fillStyle='#F5F5F0';ctx.font='600 13px Inter, Arial';ctx.fillText(i?c[0]:'Colombia',x+10,i?y-6:y+16)}});
+  if(i===0||i>3){ctx.fillStyle='#F5F5F0';ctx.font='600 13px Inter, Arial';ctx.fillText(i?c[0]:'Colombia',x+10,i===0?y+16:i===5?y+16:y-6)}});
  if(!reduce){tick++;rot=rad(-82)+Math.sin(tick/500)*rad(55)}
  requestAnimationFrame(draw);
 }
